@@ -39,7 +39,7 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {  
-  "email": "edson@edson.com",
+  "email": "ed@ed.com",
   "senha": "12345"  
 }
 
@@ -1039,7 +1039,7 @@ Authorization: Bearer {{token}}
 ### Variavel do id
 @idTriagem = 2
 
-### 2. CRIAR PRÉ-TRIAGEM
+### 1. CRIAR PRÉ-TRIAGEM
 POST {{baseUrl}}/pre-triagens
 Content-Type: application/json
 Authorization: Bearer {{token}}
@@ -1055,10 +1055,47 @@ Authorization: Bearer {{token}}
 }
 
 
+
+
+
+
+
+
+### ==========================================
+### MÓDULO: PRE-TRIAGEM IA
+### ==========================================
+
+### 2. Criar pré-triagem com IA
+POST {{baseUrl}}/pre-triagens/ia
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "id_paciente": 2,
+  "descricao_sintomas": "Estou sentindo dor no joelho direito ao caminhar.",
+  "duracao_sintomas": "5 dias",
+  "intensidade": 5
+}
+
+
+### 2. BUSCAR PRE-TRIAGEM COM IA
+GET {{baseUrl}}/pre-triagens/ia
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+
+
+
+
+
+
+
+
+
+
 ### 3. LISTAR TODAS AS PRÉ-TRIAGENS
 GET {{baseUrl}}/pre-triagens
 Authorization: Bearer {{token}}
-
 
 
 
@@ -1194,15 +1231,6 @@ Authorization: Bearer {{token}}
 @idOutroAgendamento = 2
 @idAssociacao = 1
 
-
-### 1. LOGIN PARA OBTER TOKEN JWT
-POST {{baseUrl}}/auth/login
-Content-Type: application/json
-
-{
-  "email": "SEU_EMAIL",
-  "senha": "SUA_SENHA"
-}
 
 
 ### 2. CRIAR ASSOCIAÇÃO

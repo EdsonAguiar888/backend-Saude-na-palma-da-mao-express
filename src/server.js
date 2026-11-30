@@ -48,7 +48,10 @@ const profissionalEspecialidadeRoutes = require('./routes/profissionalEspecialid
 const clinicaEspecRoutes = require('./routes/clinicaEspecRoutes');
 const disponibilidadeRoutes = require('./routes/disponibilidadeRoutes');
 const agendamentoRoutes = require('./routes/agendamentoRoutes');
+
 const preTriagemRoutes = require('./routes/preTriagemRoutes');
+const preTriagemIARoutes = require('./routes/preTriagemIARoutes');
+
 const triagemAgendamentoRoutes = require('./routes/triagemAgendamentoRoutes');
 const notificacaoRoutes = require('./routes/notificacaoRoutes');
 const mensagemTriagemRoutes = require('./routes/mensagemTriagemRoutes');
@@ -56,6 +59,8 @@ const mensagemTriagemRoutes = require('./routes/mensagemTriagemRoutes');
 const authRoutes = require('./routes/authRoutes');
 const authMiddleware = require('./middlewares/authMiddleware');
 const adminMiddleware = require('./middlewares/adminMiddleware');
+
+
 
 
 
@@ -114,13 +119,15 @@ app.use('/api/v1/clinica-especialidade', clinicaEspecRoutes);
 app.use('/api/v1/disponibilidades', disponibilidadeRoutes);
 app.use('/api/v1/agendamentos', agendamentoRoutes);
 
+//Pre-triagem-IA
+app.use('/api/v1/pre-triagens/ia', authMiddleware, preTriagemIARoutes);
+
 // Gerenciamento de pre triagem
 app.use('/api/v1/pre-triagens', authMiddleware, preTriagemRoutes);
-app.use(
-  '/api/v1/triagem-agendamentos',
-  authMiddleware,
-  triagemAgendamentoRoutes
-);
+
+
+app.use('/api/v1/triagem-agendamentos', authMiddleware, triagemAgendamentoRoutes);
+
 app.use('/api/v1/notificacoes', authMiddleware, notificacaoRoutes);
 
 // Mensagem que serar adicionada a pretriagem
@@ -132,11 +139,17 @@ app.use('/api/v1/auth', authRoutes);
 // Gerenciamento de usuários:
 app.use('/api/v1/usuarios', authMiddleware, usuarioRoutes);
 
-Clínicas:
+//Clínicas:
 app.use('/api/v1/clinicas', authMiddleware, clinicaRoutes);
 
-Profissionais:
+//Profissionais:
 app.use('/api/v1/profissionais', authMiddleware, profissionalRoutes);
+
+
+
+
+
+
 
 
 
