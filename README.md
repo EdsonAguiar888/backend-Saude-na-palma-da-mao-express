@@ -2,88 +2,492 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-em%20desenvolvimento-blue" alt="Status do Projeto">
-  <img src="https://img.shields.io/badge/Express.js-000000?style=flat&logo=express&logoColor=white" alt="Express.js">
-  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express.js%205-000000?style=flat&logo=express&logoColor=white" alt="Express.js">
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/TypeORM-FE0803?style=flat&logo=typeorm&logoColor=white" alt="TypeORM">
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
+  <img src="https://img.shields.io/badge/JWT-000000?style=flat&logo=jsonwebtokens&logoColor=white" alt="JWT">
+  <img src="https://img.shields.io/badge/IA-Groq-F55036?style=flat" alt="Groq">
+  <img src="https://img.shields.io/badge/Swagger-85EA2D?style=flat&logo=swagger&logoColor=black" alt="Swagger">
 </p>
 
-Repositório oficial do **Back-end (API REST)** da aplicação **Saúde na Palma da Mão**, desenvolvido como artefato do Projeto Integrador do 3º período do curso de Análise e Desenvolvimento de Sistemas da **Faculdade Senac Pernambuco**.
+Repositório oficial do **Back-end (API REST)** da aplicação **Saúde na Palma da Mão** (app **TriaOrto+**), desenvolvido como artefato do Projeto Integrador do 3º período do curso de Análise e Desenvolvimento de Sistemas da **Faculdade Senac Pernambuco**.
 
- **Link do projeto:** https://backend-saude-na-palma-da-mao-express.onrender.com/api/v1
+| Recurso | Link |
+| --- | --- |
+| API em produção | https://backend-saude-na-palma-da-mao-express.onrender.com/api/v1 |
+| Documentação Swagger | https://backend-saude-na-palma-da-mao-express.onrender.com/api/v1/docs/ |
+| Verificação de saúde | https://backend-saude-na-palma-da-mao-express.onrender.com/api/v1/health |
 
- **Link documentação do projeto:** https://backend-saude-na-palma-da-mao-express.onrender.com/api/v1/docs/
+> A API está hospedada no plano gratuito do Render. Depois de um período sem uso, a primeira requisição pode demorar alguns segundos enquanto o serviço é reativado.
+
+---
+
+## 📑 Sumário
+
+- [Sobre o projeto](#-sobre-o-projeto)
+- [Funcionalidades implementadas](#-funcionalidades-implementadas)
+- [Pré-triagem com Inteligência Artificial](#-pré-triagem-com-inteligência-artificial)
+- [Tecnologias](#️-tecnologias)
+- [Estrutura do projeto](#️-estrutura-do-projeto)
+- [Modelo de dados](#️-modelo-de-dados)
+- [Endpoints](#-endpoints)
+- [Autenticação e perfis de acesso](#-autenticação-e-perfis-de-acesso)
+- [Como executar localmente](#️-como-executar-localmente)
+- [Testando a API](#-testando-a-api)
+- [Deploy](#-deploy)
+- [Segurança e LGPD](#-segurança-e-lgpd)
+- [Próximos passos](#-próximos-passos)
+- [Equipe](#-equipe-de-desenvolvimento)
+- [Cronograma](#-cronograma-de-entregas-acadêmicas)
 
 ---
 
 ## 🎯 Sobre o Projeto
 
-O projeto **Saúde na Palma da Mão** é uma plataforma digital voltada a reduzir barreiras de acesso aos serviços de saúde e facilitar o agendamento de consultas, especialmente para pessoas idosas e seus cuidadores.
+O **Saúde na Palma da Mão** é uma plataforma digital voltada a reduzir barreiras de acesso aos serviços de saúde e facilitar o agendamento de consultas, especialmente para pessoas idosas e seus cuidadores. O foco inicial está nas especialidades de **Ortopedia e Fisioterapia**.
 
-A API é desenvolvida com **Express.js e TypeScript**, atuando como camada de comunicação entre o banco de dados e os clientes da aplicação.
+Esta API, construída com **Node.js + Express** e **PostgreSQL** (via **TypeORM**), é a camada de comunicação entre o banco de dados e os clientes da aplicação:
 
-O sistema oferece suporte ao gerenciamento de usuários, clínicas parceiras, profissionais de saúde, disponibilidade de horários e agendamentos, com foco inicial nas especialidades de **Ortopedia e Fisioterapia**.
+- **Frontend Web** desenvolvido em Angular;
+- **Aplicação mobile** desenvolvida em React Native.
 
-A arquitetura permite a integração com o frontend Web desenvolvido em Angular e com uma futura aplicação mobile desenvolvida em React Native.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-O backend utiliza ferramentas amplamente adotadas no ecossistema Node.js para organizar as rotas, implementar regras de negócio, acessar o banco de dados e facilitar a manutenção da aplicação.
-
-- **[Node.js](https://nodejs.org/)**. Ambiente de execução JavaScript para o servidor.
-- **[Express.js](https://expressjs.com/)**. Framework para criação de APIs HTTP e gerenciamento de rotas e middlewares.
-- **[TypeScript](https://www.typescriptlang.org/)**. Superset JavaScript que adiciona tipagem estática ao código.
-- **[PostgreSQL](https://www.postgresql.org/)**. Sistema gerenciador de banco de dados relacional.
-- **[TypeORM](https://typeorm.io/)**. ORM utilizado para mapear entidades e realizar operações no banco de dados por meio de código TypeScript, sem a necessidade de escrever manualmente comandos SQL para as operações comuns.
-- **[Docker](https://www.docker.com/)**. Plataforma de conteinerização para padronizar o ambiente de desenvolvimento e executar o banco de dados.
-- **[API REST](https://developer.mozilla.org/en-US/docs/Glossary/REST)**. Estilo arquitetural para comunicação entre o backend e os clientes por meio de requisições HTTP e respostas JSON.
-- **[JWT](https://jwt.io/)**. Tecnologia para implementação de tokens de autenticação, caso adotada no módulo de segurança.
-- **[bcrypt](https://github.com/kelektiv/node.bcrypt.js)**. Biblioteca para geração e verificação de hashes de senhas.
+Além do gerenciamento de usuários, clínicas, profissionais, horários e agendamentos, a API conta com um módulo de **pré-triagem assistida por Inteligência Artificial**, que analisa o relato de sintomas do paciente, sugere a especialidade adequada e devolve os horários disponíveis para essa especialidade.
 
 ---
 
-## 🏗️ Arquitetura do Backend
+## ✅ Funcionalidades Implementadas
 
-A aplicação segue uma arquitetura organizada em camadas, separando as responsabilidades para facilitar a manutenção e a evolução do sistema.
+| Módulo | O que já faz | Requisitos (SRS) |
+| --- | --- | --- |
+| **Autenticação** | Cadastro de pacientes, login com e-mail e senha, emissão de token JWT | RF-001, RF-002 |
+| **Usuários** | CRUD de usuários com perfis `PACIENTE`, `PROFISSIONAL` e `ADMINISTRADOR`; senhas com hash bcrypt | RF-001, RF-002 |
+| **Administrador inicial** | Seed que cria ou sincroniza a conta de administrador a partir das variáveis de ambiente | RF-010 |
+| **Clínicas** | CRUD de clínicas parceiras (escrita restrita a administradores) | RF-003 |
+| **Especialidades** | CRUD do catálogo de especialidades | RF-004 |
+| **Clínica × Especialidade** | Vínculo entre clínicas e as especialidades que atendem | RF-003, RF-004 |
+| **Pacientes** | CRUD dos dados complementares do paciente (CPF, nascimento, sexo, observações) | RF-001 |
+| **Profissionais** | CRUD de profissionais com conselho (CRM, CREFITO), registro e UF (escrita restrita a administradores) | RF-005 |
+| **Profissional × Clínica** | Vínculo do profissional com as clínicas onde atende | RF-005 |
+| **Profissional × Especialidade** | Vínculo do profissional com suas especialidades | RF-005 |
+| **Disponibilidades** | Cadastro de janelas de atendimento (data, início, fim, duração) com status `DISPONIVEL`, `RESERVADO` ou `BLOQUEADO` | RF-006 |
+| **Agendamentos** | CRUD de consultas com status `PENDENTE`, `CONFIRMADO`, `CANCELADO` ou `CONCLUIDO` | RF-007, RF-008, RF-009 |
+| **Pré-triagem** | CRUD manual das pré-triagens | — |
+| **Pré-triagem com IA** | Análise do relato por IA, sugestão de especialidade, gravação da triagem e retorno de horários compatíveis; histórico do paciente autenticado | 2ª entrega |
+| **Mensagens de triagem** | Registro das mensagens trocadas entre `PACIENTE` e `IA` em uma triagem, com ordem | 2ª entrega |
+| **Triagem × Agendamento** | Associação entre uma pré-triagem e o agendamento gerado a partir dela | 2ª entrega |
+| **Notificações** | Notificações por usuário (`AGENDAMENTO`, `LEMBRETE`, `SISTEMA`), listagem por usuário e marcação como lida | — |
+| **Documentação** | Swagger UI servido pela própria API em `/api/v1/docs` | — |
+
+---
+
+## 🤖 Pré-triagem com Inteligência Artificial
+
+A pré-triagem com IA ajuda o paciente a chegar à especialidade certa a partir de um relato em linguagem natural (ex.: *"Estou sentindo dor no joelho direito ao caminhar"*).
+
+### Como funciona
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant App as App (Web/Mobile)
+    participant API as API Express
+    participant DB as PostgreSQL
+    participant IA as Groq (LLM)
+
+    App->>API: POST /api/v1/pre-triagens/ia (JWT + relato)
+    API->>DB: Busca disponibilidades com status DISPONIVEL
+    API->>API: Mantém apenas horários futuros (fuso America/Recife)
+    API->>DB: Cruza com as especialidades de cada clínica
+    API->>IA: Relato + lista de especialidades com horários livres
+    IA-->>API: JSON { id_especialidade_sugerida, resumo_ia }
+    API->>API: Valida se a especialidade sugerida está na lista
+    API->>DB: Salva a pré-triagem (com resumo_ia)
+    API-->>App: Triagem + especialidade + horários compatíveis
+```
+
+1. O app envia o relato do paciente, a duração e a intensidade dos sintomas (escala de 1 a 10).
+2. A API monta a lista de **especialidades que têm horário livre** naquele momento: considera apenas disponibilidades `DISPONIVEL`, futuras ou ainda em andamento (fuso `America/Recife`), e cruza com as especialidades atendidas por cada clínica.
+3. Essa lista e o relato são enviados ao modelo **`openai/gpt-oss-20b`**, executado na plataforma **[Groq](https://groq.com/)**.
+4. O prompt de sistema define limites claros para a IA:
+   - escolher **somente** entre as especialidades recebidas, sem inventar nomes ou identificadores;
+   - **não** fazer diagnósticos médicos;
+   - **não** definir nível de urgência;
+   - devolver `null` quando nenhuma especialidade for adequada;
+   - responder exclusivamente em JSON, com `id_especialidade_sugerida` e `resumo_ia`.
+5. A API **valida** a resposta: se a especialidade sugerida não estiver entre as disponíveis, a requisição é recusada. A IA nunca grava dados diretamente.
+6. A pré-triagem é salva na tabela `pre_triagem` com o resumo gerado e a resposta inclui os horários compatíveis, prontos para o paciente escolher e agendar.
+
+> No estado atual, o campo `nivel_prioridade` é gravado sempre como `BAIXA`, já que a IA, por decisão de projeto, não classifica urgência.
+
+### Endpoints
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `POST` | `/api/v1/pre-triagens/ia` | Cria uma pré-triagem analisada pela IA e retorna os horários compatíveis |
+| `GET` | `/api/v1/pre-triagens/ia` | Lista o histórico de pré-triagens com IA do **usuário autenticado** |
+
+Ambos exigem o cabeçalho `Authorization: Bearer <token>`.
+
+**Exemplo de requisição**
+
+```http
+POST /api/v1/pre-triagens/ia
+Content-Type: application/json
+Authorization: Bearer <token>
+
+{
+  "id_paciente": 21,
+  "descricao_sintomas": "Estou sentindo dor no joelho direito ao caminhar.",
+  "duracao_sintomas": "3 dias",
+  "intensidade": 5
+}
+```
+
+**Exemplo de resposta (`201 Created`)**
+
+```json
+{
+  "id_triagem": "6",
+  "id_paciente": 21,
+  "resultadoIA": {
+    "id_especialidade_sugerida": "19",
+    "resumo_ia": "Paciente relata dor no joelho direito ao caminhar."
+  },
+  "especialidadeValida": {
+    "id_especialidade": "19",
+    "nome": "Joelho"
+  },
+  "disponibilidadesCompativeis": [
+    {
+      "id_profissional_clinica": "1",
+      "id_clinica": "1",
+      "nome_clinica": "Clínica Ortopédica do Recife",
+      "id_especialidade": "19",
+      "nome_especialidade": "Joelho",
+      "data": "2026-11-30",
+      "hora_inicio": "13:00:00",
+      "hora_fim": "18:00:00",
+      "duracao_minutos": 30
+    }
+  ]
+}
+```
+
+**Possíveis erros (`500`)**
+
+| Mensagem | Causa |
+| --- | --- |
+| `Não existem especialidades com disponibilidades no momento.` | Nenhuma disponibilidade futura cadastrada para clínicas com especialidade vinculada |
+| `A especialidade sugerida pela IA não está disponível.` | A IA retornou `null` ou um identificador fora da lista |
+
+### Provedores de IA
+
+| Arquivo | Provedor | Uso atual |
+| --- | --- | --- |
+| `src/iaTriagem/GroqService.js` | Groq (`groq-sdk`) | **Em produção**: análise dos sintomas |
+| `src/iaTriagem/GeminiService.js` | Google Gemini (`@google/genai`) | Apenas teste de conexão; não é usado no fluxo da triagem |
+
+---
+
+## 🛠️ Tecnologias
+
+| Tecnologia | Uso no projeto |
+| --- | --- |
+| [Node.js](https://nodejs.org/) | Ambiente de execução (JavaScript, CommonJS) |
+| [Express 5](https://expressjs.com/) | Rotas, middlewares e servidor HTTP |
+| [PostgreSQL](https://www.postgresql.org/) | Banco de dados relacional |
+| [TypeORM](https://typeorm.io/) | Mapeamento das entidades (`EntitySchema`) e acesso ao banco |
+| [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) | Geração e validação de tokens JWT |
+| [bcryptjs](https://github.com/dcodeIO/bcrypt.js) | Hash e verificação de senhas |
+| [groq-sdk](https://github.com/groq/groq-typescript) | Integração com o modelo de linguagem da pré-triagem |
+| [@google/genai](https://github.com/googleapis/js-genai) | SDK do Gemini (em teste) |
+| [cors](https://github.com/expressjs/cors) e [dotenv](https://github.com/motdotla/dotenv) | CORS e variáveis de ambiente |
+| [Swagger UI](https://swagger.io/tools/swagger-ui/) | Documentação interativa (`docs/swagger.yaml`) |
+| [nodemon](https://nodemon.io/) | Recarga automática em desenvolvimento |
+| [Render](https://render.com/) | Hospedagem da API e do banco |
+
+---
+
+## 🏗️ Estrutura do Projeto
+
+A aplicação segue uma arquitetura em camadas: **rotas → controllers → services → entities**.
 
 ```text
-backend-saude-na-palma-mao-api/
+backend-Saude-na-palma-da-mao-express/
+├── docs/
+│   └── swagger.yaml            # Especificação OpenAPI servida em /api/v1/docs
 ├── src/
 │   ├── config/
-│   │   └── database.ts
-│   ├── entities/
-│   ├── controllers/
-│   ├── services/
-│   ├── routes/
+│   │   └── database.js         # DataSource do TypeORM (PostgreSQL)
+│   ├── controllers/            # Recebem a requisição e montam a resposta HTTP
+│   ├── entities/               # Tabelas e relacionamentos (EntitySchema)
+│   ├── iaTriagem/
+│   │   ├── GroqService.js      # Análise de sintomas com IA
+│   │   └── GeminiService.js    # Teste de conexão com o Gemini
 │   ├── middlewares/
-│   ├── dtos/
-│   ├── app.ts
-│   └── server.ts
+│   │   ├── authMiddleware.js   # Valida o token JWT
+│   │   └── adminMiddleware.js  # Restringe a rota ao perfil ADMINISTRADOR
+│   ├── routes/                 # Definição dos endpoints por módulo
+│   ├── seeds/
+│   │   └── seedAdmin.js        # Cria ou sincroniza o administrador inicial
+│   ├── services/               # Regras de negócio e acesso aos repositórios
+│   └── server.js               # Configura o Express, as rotas e inicia o servidor
 ├── .env.example
-├── .gitignore
-├── docker-compose.yml
 ├── package.json
-├── tsconfig.json
+├── requisicoes_test.http       # Coleção de requisições (REST Client)
 └── README.md
 ```
 
-### Responsabilidades das camadas
+| Camada | Responsabilidade |
+| --- | --- |
+| **Routes** | Declaram os endpoints e aplicam os middlewares de autorização |
+| **Controllers** | Leem `req`, chamam o service e devolvem o status HTTP adequado |
+| **Services** | Regras de negócio (ex.: cruzamento de disponibilidades e validação da IA) |
+| **Entities** | Estrutura das tabelas, enums e relacionamentos |
+| **Middlewares** | Autenticação (JWT) e autorização por perfil |
+| **iaTriagem** | Comunicação com os provedores de IA |
 
-- **Routes**. Define os endpoints da API e encaminha as requisições para os controllers.
-- **Controllers**. Recebe as requisições HTTP, valida os dados de entrada e organiza as respostas.
-- **Services**. Implementa as regras de negócio, como verificar disponibilidade e impedir conflitos de agendamento.
-- **Entities**. Representa as tabelas e os relacionamentos do PostgreSQL por meio do TypeORM.
-- **Middlewares**. Implementa funcionalidades compartilhadas, como autenticação, autorização e tratamento de erros.
-- **DTOs**. Define os formatos esperados para os dados recebidos pela API.
-- **Config**. Centraliza a configuração de conexão com o banco de dados.
-- **app.ts**. Configura o Express, os middlewares e as rotas.
-- **server.ts**. Inicializa a conexão com o banco e inicia o servidor HTTP.
+---
 
-A estrutura apresentada é uma proposta de organização. Os arquivos e módulos definitivos serão implementados conforme a evolução do projeto.
+## 🗄️ Modelo de Dados
+
+```mermaid
+erDiagram
+    USUARIO ||--o| PACIENTE : "é"
+    USUARIO ||--o| PROFISSIONAL : "é"
+    USUARIO ||--o{ NOTIFICACAO : recebe
+    CLINICA ||--o{ CLINICA_ESPECIALIDADE : oferece
+    ESPECIALIDADE ||--o{ CLINICA_ESPECIALIDADE : ""
+    PROFISSIONAL ||--o{ PROFISSIONAL_ESPECIALIDADE : possui
+    ESPECIALIDADE ||--o{ PROFISSIONAL_ESPECIALIDADE : ""
+    PROFISSIONAL ||--o{ PROFISSIONAL_CLINICA : "atende em"
+    CLINICA ||--o{ PROFISSIONAL_CLINICA : ""
+    PROFISSIONAL_CLINICA ||--o{ DISPONIBILIDADE : define
+    PROFISSIONAL_CLINICA ||--o{ AGENDAMENTO : realiza
+    PACIENTE ||--o{ AGENDAMENTO : marca
+    ESPECIALIDADE ||--o{ AGENDAMENTO : ""
+    PACIENTE ||--o{ PRE_TRIAGEM : faz
+    ESPECIALIDADE ||--o{ PRE_TRIAGEM : "sugerida em"
+    PRE_TRIAGEM ||--o{ MENSAGEM_TRIAGEM : contém
+    PRE_TRIAGEM ||--o{ TRIAGEM_AGENDAMENTO : gera
+    AGENDAMENTO ||--o{ TRIAGEM_AGENDAMENTO : ""
+```
+
+| Tabela | Principais campos |
+| --- | --- |
+| `usuario` | `nome`, `email`, `senha_hash`, `telefone`, `tipo_usuario` (`PACIENTE` / `PROFISSIONAL` / `ADMINISTRADOR`), `ativo` |
+| `paciente` | `id_usuario`, `cpf`, `data_nascimento`, `sexo`, `observacoes` |
+| `profissional` | `id_usuario`, `cpf`, `conselho`, `registro_profissional`, `uf_registro`, `ativo` |
+| `clinica` | `nome`, `cnpj`, `telefone`, `email`, endereço, `uf`, `ativo` |
+| `especialidade` | `nome`, `descricao`, `ativo` |
+| `disponibilidade` | `id_profissional_clinica`, `data_atendimento`, `hora_inicio`, `hora_fim`, `duracao_minutos`, `status` |
+| `agendamento` | `id_paciente`, `id_profissional_clinica`, `id_especialidade`, `data_hora`, `status`, `observacao` |
+| `pre_triagem` | `id_paciente`, `id_especialidade_sugerida`, `descricao_sintomas`, `duracao_sintomas`, `intensidade`, `nivel_prioridade`, `resumo_ia` |
+| `mensagem_triagem` | `id_triagem`, `autor` (`PACIENTE` / `IA`), `conteudo`, `ordem` |
+| `triagem_agendamento` | `id_triagem`, `id_agendamento` |
+| `notificacao` | `id_usuario`, `titulo`, `mensagem`, `tipo` (`AGENDAMENTO` / `LEMBRETE` / `SISTEMA`), `lida` |
+
+As tabelas são criadas e atualizadas automaticamente pelo TypeORM (`synchronize: true`).
+
+---
+
+## 🔗 Endpoints
+
+Prefixo de todas as rotas: **`/api/v1`**. Legenda: 🔓 pública · 🔐 exige JWT · 👑 exige JWT de administrador.
+
+| Recurso | Rotas | Acesso |
+| --- | --- | --- |
+| Saúde | `GET /health` | 🔓 |
+| Documentação | `GET /docs` | 🔓 |
+| Autenticação | `POST /auth/cadastro` · `POST /auth/login` | 🔓 |
+| Usuários | `GET /usuarios` · `POST /usuarios` | 👑 |
+| | `GET` · `PUT` · `DELETE /usuarios/:id` | 🔐 |
+| Clínicas | `GET /clinicas` · `GET /clinicas/:id` | 🔐 |
+| | `POST /clinicas` · `PUT` · `DELETE /clinicas/:id` | 👑 |
+| Profissionais | `GET /profissionais` · `GET /profissionais/:id` | 🔐 |
+| | `POST /profissionais` · `PUT` · `DELETE /profissionais/:id` | 👑 |
+| Pacientes | CRUD em `/pacientes` e `/pacientes/:id` | 🔐 |
+| Especialidades | CRUD em `/especialidades` e `/especialidades/:id` | 🔓 |
+| Clínica × Especialidade | `GET` · `POST /clinica-especialidade` · `GET` · `DELETE /clinica-especialidade/:idClinica/:idEspecialidade` | 🔓 |
+| Profissional × Clínica | CRUD em `/profissional-clinica` e `/profissional-clinica/:id` | 🔓 |
+| Profissional × Especialidade | `GET` · `POST /profissional-especialidade` · `GET` · `DELETE /profissional-especialidade/:idProfissional/:idEspecialidade` | 🔓 |
+| Disponibilidades | CRUD em `/disponibilidades` e `/disponibilidades/:id` | 🔓 |
+| Agendamentos | CRUD em `/agendamentos` e `/agendamentos/:id` | 🔓 |
+| Pré-triagem com IA | `POST /pre-triagens/ia` · `GET /pre-triagens/ia` | 🔐 |
+| Pré-triagens | CRUD em `/pre-triagens` e `/pre-triagens/:id` | 🔐 |
+| Mensagens de triagem | CRUD em `/mensagens-triagem` e `/mensagens-triagem/:id` | 🔐 |
+| Triagem × Agendamento | CRUD em `/triagem-agendamentos` e `/triagem-agendamentos/:id` | 🔐 |
+| Notificações | CRUD em `/notificacoes` e `/notificacoes/:id` | 🔐 |
+| | `GET /notificacoes/usuario/:idUsuario` · `PATCH /notificacoes/:id/lida` | 🔐 |
+
+Os detalhes de cada rota (corpo da requisição, exemplos e respostas) estão no **[Swagger](https://backend-saude-na-palma-da-mao-express.onrender.com/api/v1/docs/)**.
+
+---
+
+## 🔐 Autenticação e Perfis de Acesso
+
+1. **Cadastro** (`POST /auth/cadastro`): cria uma conta com perfil `PACIENTE`. Campos: `nome`, `email`, `senha` e `telefone` (opcional).
+2. **Login** (`POST /auth/login`): recebe `email` e `senha` e retorna um `token` JWT e os dados básicos do usuário.
+3. **Uso do token**: envie em todas as rotas protegidas:
+
+   ```http
+   Authorization: Bearer <token>
+   ```
+
+O token carrega `id_usuario` e `tipo_usuario` e expira conforme `JWT_EXPIRES_IN` (padrão `24h`). Contas com `ativo = false` não conseguem fazer login.
+
+Perfis:
+
+- **PACIENTE**: criado pelo cadastro público.
+- **PROFISSIONAL**: criado por um administrador.
+- **ADMINISTRADOR**: criado pelo seed (`npm run seed:admin`), executado automaticamente no `npm start`.
+
+---
+
+## ⚙️ Como Executar Localmente
+
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org/) (versão LTS) e npm
+- [PostgreSQL](https://www.postgresql.org/download/) em execução, com um banco criado para o projeto
+- [Git](https://git-scm.com/)
+- Uma chave de API da [Groq](https://console.groq.com/keys), para a pré-triagem com IA
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/EdsonAguiar888/backend-Saude-na-palma-da-mao-express.git
+cd backend-Saude-na-palma-da-mao-express
+```
+
+### 2. Instale as dependências
+
+```bash
+npm install
+```
+
+### 3. Configure as variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```env
+# Servidor
+APP_PORT=3000
+
+# Banco de dados (PostgreSQL)
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=sua_senha
+DB_NAME=saude_na_palma_mao
+
+# Autenticação
+JWT_SECRET=defina_uma_chave_secreta_forte
+JWT_EXPIRES_IN=24h
+
+# Administrador inicial (criado pelo seed)
+ADMIN_NAME=Administrador
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=defina_uma_senha_forte
+
+# Inteligência Artificial
+GROQ_API_KEY=sua_chave_groq
+# GEMINI_API_KEY=sua_chave_gemini   # opcional, usado apenas em teste
+```
+
+| Variável | Obrigatória | Descrição |
+| --- | --- | --- |
+| `APP_PORT` | Não | Porta HTTP (padrão `3000`) |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Sim | Conexão com o PostgreSQL |
+| `JWT_SECRET` | Sim | Chave usada para assinar os tokens |
+| `JWT_EXPIRES_IN` | Não | Validade do token (padrão `24h`) |
+| `ADMIN_NAME` | Não | Nome do administrador (padrão `Administrador`) |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Sim, para o seed | Credenciais do administrador; a senha precisa ter pelo menos 6 caracteres |
+| `GROQ_API_KEY` | Sim, para a IA | Chave da Groq usada na pré-triagem |
+| `GEMINI_API_KEY` | Não | Chave do Gemini (somente teste) |
+
+> ⚠️ Nunca publique o arquivo `.env` nem credenciais reais no repositório.
+
+### 4. Inicie a API
+
+```bash
+# Desenvolvimento, com recarga automática (não executa o seed)
+npm run dev
+
+# Execução normal: roda o seed do administrador e inicia o servidor
+npm start
+
+# Apenas o seed do administrador
+npm run seed:admin
+```
+
+Na primeira execução, o TypeORM cria as tabelas automaticamente. A API ficará disponível em:
+
+- API: `http://localhost:3000/api/v1`
+- Swagger: `http://localhost:3000/api/v1/docs`
+- Health check: `http://localhost:3000/api/v1/health`
+
+### 5. Prepare os dados para testar a IA
+
+Para a pré-triagem com IA retornar resultados, o banco precisa ter, nesta ordem:
+
+1. Especialidades (`POST /especialidades`);
+2. Uma clínica (`POST /clinicas`) e o vínculo dela com as especialidades (`POST /clinica-especialidade`);
+3. Um profissional (`POST /profissionais`) vinculado à clínica (`POST /profissional-clinica`);
+4. Disponibilidades **futuras** com status `DISPONIVEL` (`POST /disponibilidades`);
+5. Um usuário paciente com registro em `paciente` (`POST /pacientes`).
+
+---
+
+## 🧪 Testando a API
+
+- **Swagger UI**: em `/api/v1/docs`, clique em **Authorize** e informe o token obtido no login para testar as rotas protegidas.
+- **REST Client**: o arquivo `requisicoes_test.http` reúne exemplos de requisições para todos os módulos. Use a extensão [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) do VS Code e ajuste as variáveis `baseUrl` e `token` no início do arquivo.
+
+Ainda não há testes automatizados configurados (`npm test` apenas exibe uma mensagem).
+
+---
+
+## 🚀 Deploy
+
+A API e o banco PostgreSQL estão hospedados no **[Render](https://render.com/)**.
+
+| Configuração | Valor |
+| --- | --- |
+| Build command | `npm install` |
+| Start command | `npm start` |
+| Variáveis de ambiente | Todas as listadas na seção [variáveis de ambiente](#3-configure-as-variáveis-de-ambiente) |
+
+A cada inicialização, o `npm start` executa o seed: cria o administrador se ele ainda não existir ou sincroniza nome, senha e status ativo com `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. Assim, o valor de `ADMIN_PASSWORD` passa a ser a senha de login do administrador após cada deploy.
+
+Documentação oficial: [Node.js/Express no Render](https://render.com/docs/deploy-node-express-app) e [PostgreSQL no Render](https://render.com/docs/databases).
+
+---
+
+## 🛡️ Segurança e LGPD
+
+Por lidar com dados de saúde, a API adota:
+
+- senhas armazenadas apenas como hash (bcrypt);
+- autenticação por JWT e autorização por perfil (`adminMiddleware`);
+- credenciais e chaves de API em variáveis de ambiente;
+- IA restrita: sem diagnóstico, sem classificação de urgência e com validação da resposta antes de gravar;
+- HTTPS no ambiente de produção (Render).
+
+O tratamento de dados pessoais deve observar a [Lei nº 13.709/2018 (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm). O relato de sintomas é enviado a um provedor externo de IA (Groq); por isso, recomenda-se não incluir no relato dados que identifiquem o paciente.
+
+---
+
+## 🧭 Próximos Passos
+
+- [ ] Proteger com JWT as rotas que ainda estão públicas (especialidades, vínculos, disponibilidades e agendamentos), restringindo a escrita aos perfis adequados.
+- [ ] Usar o paciente do token na pré-triagem com IA, em vez de receber `id_paciente` no corpo da requisição.
+- [ ] Regras de negócio no agendamento: impedir conflito de horário e atualizar o status da disponibilidade (`RESERVADO`) ao agendar.
+- [ ] Documentar no Swagger os módulos de pré-triagem manual, mensagens de triagem, triagem × agendamento e notificações.
+- [ ] Retornar `400`/`404` em vez de `500` para erros de validação da pré-triagem com IA.
+- [ ] Substituir `synchronize: true` por migrations versionadas.
+- [ ] Adicionar testes automatizados (Jest ou Vitest).
 
 ---
 
@@ -97,197 +501,21 @@ A estrutura apresentada é uma proposta de organização. Os arquivos e módulos
 - José Paulo Coutinho
 - Mayara M. da Silva
 
-**Docente Responsável:** Prof. Dr. Geraldo Gomes da Cruz Júnior
+**Docente responsável:** Prof. Dr. Geraldo Gomes da Cruz Júnior
 
 **Professora de UX:** Profa. Ms. Samantha Pimentel
 
 ---
 
-## 📋 Requisitos do Sistema, MVP da 1ª Entrega
-
-Conforme a Especificação de Requisitos de Software (SRS), a API contempla os seguintes módulos principais.
-
-1. **Autenticação e Usuários (RF-001, RF-002).** Cadastro seguro com hash de senha e controle de acesso baseado nos perfis Paciente, Profissional e Administrador.
-
-2. **Clínicas e Especialidades (RF-003, RF-004).** Gerenciamento das clínicas parceiras e catálogo de especialidades, inicialmente limitado a Ortopedia e Fisioterapia.
-
-3. **Profissionais de Saúde (RF-005).** Cadastro de profissionais vinculado aos respectivos conselhos profissionais, como CRM e CREFITO, e às clínicas parceiras.
-
-4. **Disponibilidade e Agendamentos (RF-006, RF-007, RF-008, RF-009).** Gerenciamento de horários disponíveis, agendamento de consultas, histórico e cancelamentos.
-
-5. **Painel Administrativo (RF-010).** Área restrita para gerenciamento dos cadastros e manutenção das informações do sistema.
-
----
-
-## ⚙️ Como Executar o Projeto Localmente
-
-### Pré-requisitos
-
-Certifique-se de ter instalado:
-
-- [Node.js](https://nodejs.org/), versão LTS compatível com as dependências do projeto.
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/), com Docker Compose.
-- npm, instalado junto com o Node.js.
-- Git, para clonar o repositório.
-
-### 1. Clone o repositório
-
-```bash
-git clone https://github.com/EdsonAguiar888/backend-Saude-na-palma-da-mao-express
-
-cd backend-Saude-na-palma-da-mao-express
-```
-
-### 2. Instale as dependências
-
-```bash
-npm install
-```
-
-### 3. Configure as variáveis de ambiente
-
-Crie um arquivo `.env` na raiz do projeto com base no `.env.example`.
-
-Exemplo de configuração para desenvolvimento local:
-
-```env
-PORT=3000
-NODE_ENV=development
-
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=postgres
-DB_PASSWORD=sua_senha
-DB_DATABASE=saude_na_palma_mao
-
-JWT_SECRET=altere_para_uma_chave_segura
-```
-
-**Importante:** os nomes das variáveis devem corresponder aos utilizados na implementação da conexão com o PostgreSQL e na configuração da autenticação. Não publique credenciais reais no repositório.
-
-Para criar o administrador inicial, configure também `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. O comando `npm start` executa o seed antes de iniciar a API. A senha deve ter pelo menos 6 caracteres. Se o administrador já existir, o seed sincroniza nome, senha e status ativo com essas variáveis.
-
-### 4. Inicie o PostgreSQL com Docker
-
-Com o arquivo `docker-compose.yml` configurado, execute:
-
-```bash
-docker compose up -d
-```
-
-Para verificar se o container está em execução:
-
-```bash
-docker compose ps
-```
-
-O banco de dados deverá estar disponível na porta configurada, normalmente `5432` no ambiente local.
-
-### 5. Execute as migrations
-
-Caso o projeto utilize migrations do TypeORM, execute o script configurado no `package.json` para criar ou atualizar as tabelas.
-
-Exemplo de comando, caso esse script tenha sido configurado:
-
-```bash
-npm run migration:run
-```
-
-As migrations devem ser implementadas antes da execução desse comando. Em ambientes de produção, prefira migrations versionadas em vez de depender da sincronização automática das entidades.
-
-### 6. Inicie a API
-
-Em modo de desenvolvimento, com recarga automática habilitada:
-
-```bash
-npm run dev
-```
-
-```bash
-npm run start
-```
-
-O comando depende da configuração do `package.json`. Uma alternativa comum é utilizar `tsx` ou `ts-node-dev` para executar TypeScript durante o desenvolvimento.
-
-Após a inicialização, a API estará disponível em:
-
-```text
-http://localhost:3000
-```
-
-A porta poderá ser alterada pela variável de ambiente `PORT`.
-
----
-
-## 🧪 Testes
-
-Os testes devem validar as regras de negócio, as rotas HTTP e a integração com o banco de dados.
-
-Os comandos abaixo são exemplos de scripts que poderão ser configurados no `package.json`.
-
-```bash
-# Testes unitários
-npm test
-
-# Testes em modo de observação
-npm run test:watch
-
-# Cobertura de testes
-npm run test:cov
-```
-
-A execução desses comandos depende da instalação e configuração de uma ferramenta de testes, como [Jest](https://jestjs.io/) ou [Vitest](https://vitest.dev/).
-
----
-
-## 🔐 Segurança
-
-A API deverá implementar medidas de segurança compatíveis com o tratamento de informações relacionadas à saúde.
-
-- Armazenamento de senhas utilizando hash seguro, como bcrypt.
-- Autenticação por token, caso seja adotado JWT.
-- Autorização por perfil de usuário.
-- Validação dos dados recebidos nas requisições.
-- Tratamento centralizado de erros.
-- Uso de variáveis de ambiente para credenciais e segredos.
-- Proteção contra acesso não autorizado a dados pessoais e informações de agendamento.
-- Configuração adequada de CORS para permitir o acesso dos clientes autorizados.
-- Uso de HTTPS no ambiente de produção.
-- Controle de acesso e proteção dos dados pessoais conforme a legislação aplicável, incluindo a Lei Geral de Proteção de Dados Pessoais (LGPD).
-
-Referência oficial: [Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm).
-
----
-
-## 🚀 Deploy
-
-A aplicação poderá ser implantada em uma plataforma de hospedagem que ofereça suporte a Node.js, como [Render](https://render.com/).
-
-A arquitetura de produção será composta por:
-
-- **Frontend:** aplicação Angular hospedada separadamente.
-- **Backend:** API Express.js executada como serviço Web.
-- **Banco de dados:** PostgreSQL hospedado em serviço gerenciado ou em infraestrutura própria.
-- **ORM:** TypeORM para mapeamento das entidades, relacionamentos e operações de persistência.
-
-As credenciais do banco de dados deverão ser configuradas nas variáveis de ambiente do serviço de hospedagem. Em produção, o acesso ao banco deve ser restrito à infraestrutura autorizada, com uso de conexões seguras quando suportadas pelo provedor.
-
-No Render, configure `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` e `JWT_SECRET` nas variáveis de ambiente do serviço e use `npm start` como comando de inicialização. O seed é executado a cada inicialização: cria o administrador se ainda não existir e sincroniza nome, senha e status ativo quando a conta já existe. A senha definida em `ADMIN_PASSWORD` passa a ser a senha de login após cada inicialização do serviço.
-
-Documentação oficial: [Deploy de aplicações Node.js no Render](https://render.com/docs/deploy-node-express-app) e [PostgreSQL no Render](https://render.com/docs/databases).
-
----
-
 ## 📅 Cronograma de Entregas Acadêmicas
 
-**1ª Entrega, 14/10/2026.** MVP Web, composto pelo frontend Angular, API Express.js e banco de dados PostgreSQL executado em ambiente conteinerizado via Docker.
-
-**2ª Entrega, 09/12/2026.** Aplicação mobile desenvolvida em React Native, integrada à API e com recursos de Inteligência Artificial para pré-triagem, conforme o escopo definido pelo projeto.
+| Entrega | Data | Escopo | Situação |
+| --- | --- | --- | --- |
+| 1ª | 14/10/2026 | MVP Web: frontend Angular, API Express.js e banco PostgreSQL | ✅ Concluída |
+| 2ª | 09/12/2026 | Aplicação mobile em React Native integrada à API, com pré-triagem por Inteligência Artificial | 🚧 Em andamento (pré-triagem com IA já disponível na API) |
 
 ---
 
 ## 📄 Licença
 
-Este projeto é desenvolvido para fins acadêmicos no âmbito da Faculdade Senac Pernambuco.
-
-O repositório apresenta uma licença MIT nos indicadores visuais. A adoção efetiva dessa licença depende da inclusão e publicação de um arquivo `LICENSE` com os termos correspondentes.
+Projeto desenvolvido para fins acadêmicos no âmbito da Faculdade Senac Pernambuco.
