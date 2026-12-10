@@ -1,12 +1,16 @@
 
 const AppDataSource = require('../config/database');
 const PreTriagemSchema = require('../entities/PreTriagem');
-
 const DisponibilidadeSchema = require('../entities/Disponibilidade');
 const ClinicaEspecSchema = require('../entities/ClinicaEspec');
 const GroqService = require('../iaTriagem/GroqService');
-
 const PacienteSchema = require('../entities/Paciente');
+
+
+
+///////////////////////////////////////////////////////////
+////////////////////PRE TRIAGEM COM IA////////////////////
+//////////////////////////////////////////////////////////
 
 
 class PreTriagemService {
@@ -18,10 +22,10 @@ class PreTriagemService {
   }
 
 
+
   async listarDisponibilidadesDisponiveis() {
   // Obtém a data e o horário atuais
   const agora = new Date();
-
 
   const partesData = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Recife',
@@ -51,18 +55,6 @@ class PreTriagemService {
 
   const horarioAtual =
     `${horarioFormatado.hour}:${horarioFormatado.minute}:${horarioFormatado.second}`;
-
-
-  // const dataAtual = agora.toLocaleDateString('en-CA', {
-  //   timeZone: 'America/Recife',
-  // });
-
-  // const horarioAtual = agora.toLocaleTimeString('pt-BR', {
-  //   timeZone: 'America/Recife',
-  //   hour12: false,
-  // });
-
-
 
   // Busca as disponibilidades cadastradas como DISPONIVEL
   const disponibilidades = await this.disponibilidadeRepository.find({
@@ -129,77 +121,6 @@ class PreTriagemService {
 
 
 
-
-// async listarDisponibilidadesDisponiveis() {
-//   // 1. Busca as disponibilidades cadastradas como DISPONIVEL
-//   const disponibilidades = await this.disponibilidadeRepository.find({
-//     where: {
-//       status: 'DISPONIVEL',
-//     },
-//     relations: {
-//       profissionalClinica: {
-//         clinica: true,
-//       },
-//     },
-//   });
-
-
-
-//   // 2. Busca as especialidades vinculadas às clínicas
-//   const clinicasEspecialidades = await this.clinicaEspecRepository.find({
-//     relations: {
-//       clinica: true,
-//       especialidade: true,
-//     },
-//   });
-
-//   // 3. Cruza as disponibilidades com as especialidades da clínica
-//   const resultado = disponibilidades.flatMap(disponibilidade => {
-
-//     const idClinica = disponibilidade.profissionalClinica.id_clinica;
-
-//     const especialidadesDaClinica = clinicasEspecialidades.filter(
-//       item => String(item.id_clinica) === String(idClinica)
-//     );
-
-//     // 4. Monta os dados que serão disponibilizados ao frontend
-//     return especialidadesDaClinica.map(item => ({
-//       id_profissional_clinica:
-//         disponibilidade.id_profissional_clinica,
-
-//       id_clinica:
-//         item.id_clinica,
-
-//       nome_clinica:
-//         item.clinica.nome,
-
-//       id_especialidade:
-//         item.id_especialidade,
-
-//       nome_especialidade:
-//         item.especialidade.nome,
-
-//       data:
-//         disponibilidade.data_atendimento,
-
-//       hora_inicio:
-//         disponibilidade.hora_inicio,
-
-//       hora_fim:
-//         disponibilidade.hora_fim,
-
-//       duracao_minutos:
-//         disponibilidade.duracao_minutos,
-//     }));
-//   });
-
-//   return resultado;
-// }
-
-
-
-
-
 async listarEspecialidadesDisponiveis() {
   const disponibilidades = await this.listarDisponibilidadesDisponiveis();
 
@@ -262,23 +183,6 @@ async analisarRelatoComIA(relatoSintomas) {
 }
 
 
-// async testarBuscaPorUsuario(idUsuario) {
-//   const resultado = await AppDataSource
-//     .getRepository(PacienteSchema)
-//     .find({
-//       where: {
-//         usuario: {
-//           id_usuario: idUsuario,
-//         },
-//       },
-//     });
-
-//   console.log('Pacientes encontrados:', resultado);
-
-//   return resultado;
-// }
-
-
 
 async buscarPorPacienteComIA(idUsuario) {
   return await this.repository
@@ -294,8 +198,6 @@ async buscarPorPacienteComIA(idUsuario) {
     .andWhere('preTriagem.resumo_ia IS NOT NULL')
     .getMany();
 }
-
-
 
 
 
@@ -347,6 +249,9 @@ async criarComIA(dados) {
 
 
 
+////////////////////////////////////////////////////////////////
+//////////////////// PRE TRIAGEM COM NORMAL ////////////////////
+////////////////////////////////////////////////////////////////
 
   async criar(dados) {
     const preTriagem = this.repository.create(dados);
@@ -374,6 +279,8 @@ async criarComIA(dados) {
     });
   }
 
+
+
   async atualizar(id, dados) {
     const preTriagem = await this.buscarPorId(id);
 
@@ -384,6 +291,8 @@ async criarComIA(dados) {
     await this.repository.update(id, dados);
     return await this.buscarPorId(id);
   }
+
+
 
   async deletar(id) {
     const preTriagem = await this.buscarPorId(id);
