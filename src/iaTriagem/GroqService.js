@@ -57,7 +57,7 @@ class GroqService {
 
               {
                 "id_especialidade_sugerida": "identificador ou null",
-                "resumo_ia": "resumo do relato"
+                "resumo_ia": "oriente de forma humanizada a especialidade indicada"                
               }
             `,
           },
